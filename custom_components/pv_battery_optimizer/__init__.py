@@ -36,6 +36,7 @@ async def async_setup_entry(
 
     coordinator = PVBatteryOptimizerCoordinator(
         hass,
+        entry,
         config,
     )
 

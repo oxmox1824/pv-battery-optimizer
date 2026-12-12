@@ -23,7 +23,9 @@ from .const import (
     SENSOR_RECOMMENDATION_REASON,
     SENSOR_RECOMMENDED_CHARGE_POWER,
     SENSOR_RECOMMENDED_CHARGE_POWER_EXACT,
+    SENSOR_NEXT_NEGATIVE_PRICE,
     SENSOR_SOC,
+    SENSOR_SOLAR_PEAK_SOC_CAP,
 )
 
 
@@ -175,6 +177,22 @@ async def async_setup_entry(
                 unique_id="pv_battery_optimizer_can_reach_full_today",
                 name="PV Battery Optimizer Can Reach Full Today",
                 translation_key="can_reach_full",
+            ),
+            PVBatteryOptimizerValueSensor(
+                coordinator,
+                key=SENSOR_SOLAR_PEAK_SOC_CAP,
+                unique_id="pv_battery_optimizer_solar_peak_soc_cap",
+                name="PV Battery Optimizer Planned SOC Before Negative Prices",
+                unit="%",
+                device_class=SensorDeviceClass.BATTERY,
+                state_class=SensorStateClass.MEASUREMENT,
+            ),
+            PVBatteryOptimizerValueSensor(
+                coordinator,
+                key=SENSOR_NEXT_NEGATIVE_PRICE,
+                unique_id="pv_battery_optimizer_next_negative_price",
+                name="PV Battery Optimizer Next Negative Price",
+                device_class=SensorDeviceClass.TIMESTAMP,
             ),
         ]
     )

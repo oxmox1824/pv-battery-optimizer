@@ -19,6 +19,23 @@ CONF_EVENING_TARGET_HOURS = "evening_target_hours"
 CONF_PV_DAY_FACTOR = "pv_day_factor"
 CONF_DISCHARGE_BUFFER_POWER = "discharge_buffer_power"
 
+# Anlage & Tarif (Schritt 4)
+CONF_COMMISSIONING_DATE = "commissioning_date"
+CONF_TARIFF_TYPE = "tariff_type"
+CONF_GRID_PRICE = "grid_price"
+CONF_FEED_IN_TARIFF = "feed_in_tariff"
+
+TARIFF_FIXED = "fixed"
+TARIFF_DYNAMIC = "dynamic"
+DEFAULT_TARIFF_TYPE = TARIFF_FIXED
+
+# Solarspitzengesetz: Anlagen ab diesem Datum erhalten bei negativen
+# Boersenpreisen keine Einspeiseverguetung.
+SOLAR_PEAK_LAW_START = "2025-02-25"
+# Sicherheitsfaktor fuer die Reserve vor negativen Preisen, damit eine zu
+# optimistische Prognose den Akku nicht zu leer laesst.
+SOLAR_PEAK_RESERVE_FACTOR = 0.8
+
 CONF_LANGUAGE = "language"
 CONF_STRATEGY = "strategy"
 CONF_WRITE_TO_SENSOR = "write_to_sensor"
@@ -65,3 +82,8 @@ SENSOR_RECOMMENDED_CHARGE_POWER_EXACT = "recommended_charge_power_exact"
 SENSOR_NEG_PRICE_HOURS_TODAY = "negative_price_hours_today"
 SENSOR_NEG_PRICE_HOURS_TOMORROW = "negative_price_hours_tomorrow"
 SENSOR_CAN_REACH_FULL = "can_reach_full"
+SENSOR_SOLAR_PEAK_SOC_CAP = "solar_peak_soc_cap"
+SENSOR_NEXT_NEGATIVE_PRICE = "next_negative_price"
+
+# Begruendung, bei der nicht auf den Wechselrichter geschrieben wird
+REASON_SENSORS_UNAVAILABLE = "sensors_unavailable"
