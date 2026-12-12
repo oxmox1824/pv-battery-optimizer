@@ -1,7 +1,7 @@
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 
-from .const import DOMAIN
+from .const import CONF_WRITE_TO_SENSOR, DOMAIN
 from .coordinator import PVBatteryOptimizerCoordinator
 from .settings import LIVE_KEYS, only_live_changes
 
@@ -77,6 +77,14 @@ async def _async_update_listener(
     """
     coordinator = hass.data.get(DOMAIN, {}).get(entry.entry_id)
     new_config = _flatten_config({**entry.data, **entry.options})
+
+    # Steuerung im Options-Flow ausgeschaltet: Wechselrichter freigeben
+    if (
+        coordinator is not None
+        and coordinator.config.get(CONF_WRITE_TO_SENSOR)
+        and not new_config.get(CONF_WRITE_TO_SENSOR)
+    ):
+        await coordinator.async_release_control()
 
     if coordinator is not None and only_live_changes(coordinator.config, new_config):
         if new_config != coordinator.config:

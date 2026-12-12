@@ -12,6 +12,7 @@ from .const import (
     CONF_POWER_LIMIT,
     CONF_PV_REMAINING,
     CONF_WRITE_TO_SENSOR,
+    DEFAULT_MAX_POWER_FALLBACK,
     DEFAULT_WRITE_TO_SENSOR,
     REASON_SENSORS_UNAVAILABLE,
     SENSOR_CAN_REACH_FULL,
@@ -163,6 +164,46 @@ class PVBatteryOptimizerCoordinator(DataUpdateCoordinator):
         except Exception as err:  # noqa: BLE001
             _LOGGER.warning(
                 "Fehler beim Schreiben der Ladeleistung auf %s: %s",
+                power_entity,
+                err,
+            )
+
+    async def async_release_control(self) -> None:
+        """Gibt den Wechselrichter frei, wenn die Steuerung ausgeschaltet wird.
+
+        Bei Sungrow begrenzt die Ladeleistung auch das Entladen. Bliebe der
+        zuletzt geschriebene Wert (z. B. 0 W) stehen, koennte der Akku nicht
+        mehr entladen. Daher wird die maximale Leistung (max-Attribut) gesetzt.
+        """
+        power_entity = self.config.get(CONF_POWER_LIMIT)
+        if not power_entity:
+            return
+        state = self.hass.states.get(power_entity)
+        if state is None or state.state in ("unknown", "unavailable"):
+            _LOGGER.warning(
+                "%s nicht verfuegbar – Maximalleistung konnte nicht gesetzt werden",
+                power_entity,
+            )
+            return
+        try:
+            max_power = float(state.attributes.get("max", DEFAULT_MAX_POWER_FALLBACK))
+        except (ValueError, TypeError):
+            max_power = DEFAULT_MAX_POWER_FALLBACK
+        try:
+            if abs(float(state.state) - max_power) < WRITE_TOLERANCE_W:
+                return
+        except (ValueError, TypeError):
+            pass
+        try:
+            await self.hass.services.async_call(
+                "number",
+                "set_value",
+                {"entity_id": power_entity, "value": max_power},
+                blocking=True,
+            )
+        except Exception as err:  # noqa: BLE001
+            _LOGGER.warning(
+                "Fehler beim Setzen der Maximalleistung auf %s: %s",
                 power_entity,
                 err,
             )

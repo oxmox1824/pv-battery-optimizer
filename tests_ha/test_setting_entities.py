@@ -1,7 +1,10 @@
 import pytest
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import entity_registry as er
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant_custom_component.common import (
+    MockConfigEntry,
+    async_mock_service,
+)
 
 from custom_components.pv_battery_optimizer.const import DOMAIN
 
@@ -123,3 +126,42 @@ async def test_options_sensor_change_reloads(hass, entry):
     )
     await hass.async_block_till_done()
     assert hass.data[DOMAIN][entry.entry_id] is not coordinator
+
+
+async def _enable_control(hass, entry):
+    switch_id = _entity_id(hass, entry, "switch", "write_to_sensor")
+    await hass.services.async_call(
+        "switch", "turn_on", {"entity_id": switch_id}, blocking=True
+    )
+    await hass.async_block_till_done()
+    return switch_id
+
+
+async def test_switch_off_sets_max_power(hass, entry):
+    switch_id = await _enable_control(hass, entry)
+    hass.states.async_set("number.limit", "0", {"min": 0, "max": 6000})
+    calls = async_mock_service(hass, "number", "set_value")
+    await hass.services.async_call(
+        "switch", "turn_off", {"entity_id": switch_id}, blocking=True
+    )
+    await hass.async_block_till_done()
+    assert [c.data for c in calls] == [{"entity_id": "number.limit", "value": 6000.0}]
+    assert entry.options["write_to_sensor"] is False
+
+    # Erneutes Ausschalten schreibt nichts
+    await hass.services.async_call(
+        "switch", "turn_off", {"entity_id": switch_id}, blocking=True
+    )
+    await hass.async_block_till_done()
+    assert len(calls) == 1
+
+
+async def test_options_disable_control_sets_max_power(hass, entry):
+    await _enable_control(hass, entry)
+    hass.states.async_set("number.limit", "0", {"min": 0, "max": 5000})
+    calls = async_mock_service(hass, "number", "set_value")
+    hass.config_entries.async_update_entry(
+        entry, options={**entry.options, "write_to_sensor": False}
+    )
+    await hass.async_block_till_done()
+    assert [c.data["value"] for c in calls] == [5000.0]

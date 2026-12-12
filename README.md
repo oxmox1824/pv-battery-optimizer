@@ -58,7 +58,7 @@ Häufig angepasste Werte gibt es zusätzlich als Entitäten am Gerät „PV Batt
 | Entität | Typ | Bedeutung |
 |---|---|---|
 | Ladestrategie | Auswahl | EEG, Eigenverbrauch, dynamische Preise, netzdienlich |
-| Steuerung aktiv | Schalter | Empfohlene Ladeleistung auf den Wechselrichter schreiben |
+| Steuerung aktiv | Schalter | Empfohlene Ladeleistung auf den Wechselrichter schreiben. Beim Ausschalten wird die Maximalleistung gesetzt, damit der Akku wieder frei laden und entladen kann. |
 | Mindest-SOC | Zahl | Reserve, unter die nicht entladen wird |
 | Ziel-SOC | Zahl | Oberer Ladestand |
 | Abend-Ziel-SOC | Zahl | Ladestand zum Beginn des Abendfensters |

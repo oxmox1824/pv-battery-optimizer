@@ -27,4 +27,7 @@ class PVBatteryOptimizerControlSwitch(SettingEntity, SwitchEntity):
         await self._async_store(True)
 
     async def async_turn_off(self, **kwargs) -> None:
+        was_on = self.is_on
         await self._async_store(False)
+        if was_on:
+            await self.coordinator.async_release_control()
