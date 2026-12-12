@@ -42,11 +42,37 @@ Der **PV Battery Optimizer** ist eine intelligente Home-Assistant-Integration, d
 
 ## 📊 Konfiguration
 
-Nach der Installation führt dich ein Einrichtungs-Assistent durch drei logische Schritte:
+Nach der Installation führt dich ein Einrichtungs-Assistent durch vier Schritte:
 
 1.  **Sensoren & Strategie:** Verknüpfung der benötigten Entitäten (SOC, Hausverbrauch, PV-Leistung etc.).
 2.  **Batterie-Parameter:** Definition von Kapazität, Min/Max-SOC und Ladeeffizienz.
 3.  **Strategie-Parameter:** Feinabstimmung für die gewählte Optimierungsstrategie.
+4.  **Anlage & Tarif:** Inbetriebnahme, Tariftyp, Strom- und Einspeisepreis.
+
+Alles lässt sich nachträglich ändern unter **Einstellungen → Geräte & Dienste → PV Battery Optimizer → Konfigurieren** (bzw. **Neu konfigurieren**).
+
+### Einstellungen im Dashboard
+
+Häufig angepasste Werte gibt es zusätzlich als Entitäten am Gerät „PV Battery Optimizer“. Sie lassen sich direkt im Dashboard oder in Automationen ändern, wirken sofort (ohne Neuladen) und werden in den Optionen gespeichert, sodass Dashboard und Konfigurieren-Dialog immer dieselben Werte zeigen:
+
+| Entität | Typ | Bedeutung |
+|---|---|---|
+| Ladestrategie | Auswahl | EEG, Eigenverbrauch, dynamische Preise, netzdienlich |
+| Steuerung aktiv | Schalter | Empfohlene Ladeleistung auf den Wechselrichter schreiben |
+| Mindest-SOC | Zahl | Reserve, unter die nicht entladen wird |
+| Ziel-SOC | Zahl | Oberer Ladestand |
+| Abend-Ziel-SOC | Zahl | Ladestand zum Beginn des Abendfensters |
+| Abend-Ziel: Stunden vor Sonnenuntergang | Zahl | Beginn des Abendfensters |
+| Mindest-Entladeleistung (Nacht) | Zahl | Leistung nachts und bei wenig PV |
+
+Ungültige Kombinationen (z. B. Mindest-SOC ≥ Abend-Ziel-SOC) werden abgelehnt.
+
+---
+
+## 🧪 Tests
+
+*   `pytest tests/` – Berechnungslogik, reines Python ohne Home Assistant.
+*   `pytest tests_ha/` – Entitäten und Optionen mit echtem Home Assistant (benötigt `pip install pytest-homeassistant-custom-component`).
 
 ---
 

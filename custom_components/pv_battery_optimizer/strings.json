@@ -271,6 +271,39 @@
           "False": "Nein"
         }
       }
+    },
+    "number": {
+      "min_soc": {
+        "name": "Mindest-SOC"
+      },
+      "target_soc": {
+        "name": "Ziel-SOC"
+      },
+      "evening_target_soc": {
+        "name": "Abend-Ziel-SOC"
+      },
+      "evening_target_hours": {
+        "name": "Abend-Ziel: Stunden vor Sonnenuntergang"
+      },
+      "min_discharge_power": {
+        "name": "Mindest-Entladeleistung (Nacht)"
+      }
+    },
+    "select": {
+      "strategy": {
+        "name": "Ladestrategie",
+        "state": {
+          "eeg_optimization": "EEG-Vergütung optimieren",
+          "self_consumption": "Eigenverbrauch maximieren",
+          "dynamic_prices": "Dynamische Preise nutzen",
+          "grid_friendly": "Netzdienliches Verhalten"
+        }
+      }
+    },
+    "switch": {
+      "write_to_sensor": {
+        "name": "Steuerung aktiv"
+      }
     }
   }
 }

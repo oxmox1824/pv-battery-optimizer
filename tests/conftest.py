@@ -16,3 +16,4 @@ if PACKAGE not in sys.modules:
 energy_model = importlib.import_module(f"{PACKAGE}.energy_model")
 models = importlib.import_module(f"{PACKAGE}.models")
 const = importlib.import_module(f"{PACKAGE}.const")
+settings = importlib.import_module(f"{PACKAGE}.settings")

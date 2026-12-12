@@ -274,6 +274,39 @@
           "False": "No"
         }
       }
+    },
+    "number": {
+      "min_soc": {
+        "name": "Minimum SOC"
+      },
+      "target_soc": {
+        "name": "Target SOC"
+      },
+      "evening_target_soc": {
+        "name": "Evening target SOC"
+      },
+      "evening_target_hours": {
+        "name": "Evening target: hours before sunset"
+      },
+      "min_discharge_power": {
+        "name": "Minimum discharge power (night)"
+      }
+    },
+    "select": {
+      "strategy": {
+        "name": "Charging strategy",
+        "state": {
+          "eeg_optimization": "Optimise feed-in tariff (EEG)",
+          "self_consumption": "Maximise self-consumption",
+          "dynamic_prices": "Use dynamic prices",
+          "grid_friendly": "Grid-friendly behaviour"
+        }
+      }
+    },
+    "switch": {
+      "write_to_sensor": {
+        "name": "Control active"
+      }
     }
   }
 }
