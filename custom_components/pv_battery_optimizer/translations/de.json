@@ -26,7 +26,11 @@
           "pv_below_house_power": "PV unter Hausverbrauch – Entladeschutz",
           "day_slow_charge": "Tagesmodus – langsames Laden",
           "sunset_unknown": "Sonnenuntergang unbekannt",
-          "strategy_not_implemented": "Strategie nicht implementiert"
+          "strategy_not_implemented": "Strategie nicht implementiert",
+          "forecast_insufficient_standard_charge": "Prognose zu gering – Standard-Lademodus",
+          "grid_friendly_wait_for_peak": "Netzdienlich – Warten auf Mittags-Peak",
+          "grid_friendly_peak_shaving": "Netzdienlich – Lade-Peak zur Mittagszeit",
+          "grid_friendly_standard_mode": "Netzdienlich – Standardmodus"
         }
       },
       "can_reach_full": {

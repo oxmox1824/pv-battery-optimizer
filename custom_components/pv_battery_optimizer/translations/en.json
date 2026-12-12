@@ -26,7 +26,11 @@
           "pv_below_house_power": "PV Below House Consumption – Discharge Protection",
           "day_slow_charge": "Day Mode – Slow Charging",
           "sunset_unknown": "Sunset Time Unknown",
-          "strategy_not_implemented": "Strategy Not Implemented"
+          "strategy_not_implemented": "Strategy Not Implemented",
+          "forecast_insufficient_standard_charge": "Forecast Insufficient – Standard Charging Mode",
+          "grid_friendly_wait_for_peak": "Grid-friendly – Waiting for Noon Peak",
+          "grid_friendly_peak_shaving": "Grid-friendly – Charging at Noon Peak",
+          "grid_friendly_standard_mode": "Grid-friendly – Standard Mode"
         }
       },
       "can_reach_full": {
