@@ -5,6 +5,7 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
+from .entity import device_info
 from .const import (
     DOMAIN,
     SENSOR_CAN_REACH_FULL,
@@ -215,6 +216,7 @@ class PVBatteryOptimizerValueSensor(CoordinatorEntity, SensorEntity):
         self._key = key
         self._attr_unique_id = unique_id
         self._attr_name = name
+        self._attr_device_info = device_info(coordinator.config_entry.entry_id)
         self._attr_native_unit_of_measurement = unit
         self._attr_device_class = device_class
         self._attr_state_class = state_class
@@ -239,6 +241,7 @@ class PVBatteryOptimizerTextSensor(CoordinatorEntity, SensorEntity):
         self._key = key
         self._attr_unique_id = unique_id
         self._attr_name = name
+        self._attr_device_info = device_info(coordinator.config_entry.entry_id)
         if translation_key:
             self._attr_translation_key = translation_key
 

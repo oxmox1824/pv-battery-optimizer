@@ -1,11 +1,15 @@
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 
-from .const import DOMAIN
+from .const import CONF_WRITE_TO_SENSOR, DOMAIN
 from .coordinator import PVBatteryOptimizerCoordinator
+from .settings import LIVE_KEYS, only_live_changes
 
 PLATFORMS = [
+    "number",
+    "select",
     "sensor",
+    "switch",
 ]
 
 
@@ -65,7 +69,34 @@ async def _async_update_listener(
     hass: HomeAssistant,
     entry: ConfigEntry,
 ) -> None:
-    """Lade die Integration neu wenn Optionen geändert wurden."""
+    """Uebernimmt geaenderte Optionen.
+
+    Aenderungen aus dem Dashboard (Zahl, Auswahl, Schalter) oder ein
+    Options-Flow, der nur solche Werte aendert, werden ohne Neuladen
+    uebernommen. Alles andere (z. B. Sensor-Zuordnungen) laedt neu.
+    """
+    coordinator = hass.data.get(DOMAIN, {}).get(entry.entry_id)
+    new_config = _flatten_config({**entry.data, **entry.options})
+
+    # Steuerung im Options-Flow ausgeschaltet: Wechselrichter freigeben
+    if (
+        coordinator is not None
+        and coordinator.config.get(CONF_WRITE_TO_SENSOR)
+        and not new_config.get(CONF_WRITE_TO_SENSOR)
+    ):
+        await coordinator.async_release_control()
+
+    if coordinator is not None and only_live_changes(coordinator.config, new_config):
+        if new_config != coordinator.config:
+            for key in LIVE_KEYS:
+                if key in new_config:
+                    coordinator.config[key] = new_config[key]
+                else:
+                    coordinator.config.pop(key, None)
+            coordinator.async_update_listeners()
+            await coordinator.async_request_refresh()
+        return
+
     await hass.config_entries.async_reload(entry.entry_id)
 
 
