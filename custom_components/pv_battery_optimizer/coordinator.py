@@ -55,8 +55,6 @@ class PVBatteryOptimizerCoordinator(DataUpdateCoordinator):
 
     async def _async_update_data(self) -> dict:
         """Lese Sensorwerte und berechne Optimierungsdaten."""
-        _LOGGER.debug("Coordinator Update")
-
         try:
             energy_data = self.reader.read()
             model = EnergyModel(energy_data)

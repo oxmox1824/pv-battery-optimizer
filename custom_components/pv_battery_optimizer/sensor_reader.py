@@ -79,15 +79,10 @@ class SensorReader:
         state = self.hass.states.get(entity_id)
 
         if state is None:
-            _LOGGER.debug("Sensor noch nicht verfügbar: %s", entity_id)
             return default
 
         # unknown/unavailable sind normale Startzustände
         if state.state in ("unknown", "unavailable"):
-            _LOGGER.debug(
-                "Sensor %s meldet %s – Fallback auf %.1f",
-                entity_id, state.state, default,
-            )
             return default
 
         try:
@@ -102,7 +97,6 @@ class SensorReader:
         """Liest den nächsten Sonnenuntergang aus sun.sun."""
         sun_state = self.hass.states.get("sun.sun")
         if sun_state is None:
-            _LOGGER.debug("sun.sun noch nicht verfügbar")
             return None
 
         next_setting = sun_state.attributes.get("next_setting")
@@ -161,7 +155,6 @@ class SensorReader:
 
         state = self.hass.states.get(entity_id)
         if state is None or state.state in ("unknown", "unavailable"):
-            _LOGGER.debug("Nordpool-Sensor nicht verfügbar: %s", entity_id)
             return None
 
         try:
@@ -216,7 +209,6 @@ class SensorReader:
         pv_remaining = 0.0
         for sensor in remaining_sensors:
             value = self.get_value(sensor)
-            _LOGGER.debug("PV Remaining %s = %.3f kWh", sensor, value)
             pv_remaining += value
 
         battery_capacity = float(
@@ -269,5 +261,4 @@ class SensorReader:
             sunset_time=sunset_time,
         )
 
-        _LOGGER.debug("EnergyData: %s", data)
         return data
