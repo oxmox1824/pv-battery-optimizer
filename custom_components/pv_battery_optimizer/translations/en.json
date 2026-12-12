@@ -30,7 +30,10 @@
           "forecast_insufficient_standard_charge": "Forecast Insufficient – Standard Charging Mode",
           "grid_friendly_wait_for_peak": "Grid-friendly – Waiting for Noon Peak",
           "grid_friendly_peak_shaving": "Grid-friendly – Charging at Noon Peak",
-          "grid_friendly_standard_mode": "Grid-friendly – Standard Mode"
+          "grid_friendly_standard_mode": "Grid-friendly – Standard Mode",
+          "evening_final_charge_to_full": "Evening Window – Charging to Target SOC",
+          "grid_friendly_wait_for_dynamic_peak": "Grid-friendly – Waiting for the Midday Charging Window",
+          "grid_friendly_dynamic_peak_shaving": "Grid-friendly – Charging at PV Peak"
         }
       },
       "can_reach_full": {

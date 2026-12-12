@@ -30,7 +30,10 @@
           "forecast_insufficient_standard_charge": "Prognose zu gering – Standard-Lademodus",
           "grid_friendly_wait_for_peak": "Netzdienlich – Warten auf Mittags-Peak",
           "grid_friendly_peak_shaving": "Netzdienlich – Lade-Peak zur Mittagszeit",
-          "grid_friendly_standard_mode": "Netzdienlich – Standardmodus"
+          "grid_friendly_standard_mode": "Netzdienlich – Standardmodus",
+          "evening_final_charge_to_full": "Abendfenster – Laden auf Ziel-SOC",
+          "grid_friendly_wait_for_dynamic_peak": "Netzdienlich – Warten auf das Ladefenster am Mittag",
+          "grid_friendly_dynamic_peak_shaving": "Netzdienlich – Laden zur PV-Spitze"
         }
       },
       "can_reach_full": {

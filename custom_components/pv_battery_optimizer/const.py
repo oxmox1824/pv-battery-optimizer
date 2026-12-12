@@ -43,6 +43,10 @@ DEFAULT_PV_DAY_FACTOR = 1.5
 DEFAULT_DISCHARGE_BUFFER_POWER = 500.0
 DEFAULT_MAX_POWER_FALLBACK = 6000.0
 
+# Anzahl der Messwerte fuer den mittleren Hausverbrauch
+# (ein Wert pro Coordinator-Update, also 60 Werte = 1 Stunde)
+HOUSE_POWER_SAMPLES = 60
+
 # Sensor Keys
 SENSOR_SOC = "soc"
 SENSOR_PV_POWER = "pv_power"

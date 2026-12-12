@@ -42,10 +42,12 @@ class EnergyModel:
         """
         raw_remaining = self.data.pv_remaining
         hours_left = self.hours_until_sunset()
-        if hours_left and hours_left > 0 and hasattr(self.data, "estimated_house_power_remaining"):
-            house_consumption_kwh = (self.data.estimated_house_power_remaining * hours_left) / 1000.0
+        if hours_left:
+            house_consumption_kwh = (
+                self.data.estimated_house_power_remaining * hours_left / 1000.0
+            )
             raw_remaining = max(0.0, raw_remaining - house_consumption_kwh)
-        
+
         return raw_remaining * (self.data.charge_efficiency / 100)
 
     def possible_soc_today(self) -> float:

@@ -1,6 +1,8 @@
+from collections import deque
 import logging
 from dataclasses import dataclass
 from datetime import datetime
+from math import isfinite
 
 from homeassistant.core import HomeAssistant
 
@@ -29,6 +31,7 @@ from .const import (
     DEFAULT_MIN_DISCHARGE_POWER,
     DEFAULT_PV_DAY_FACTOR,
     DEFAULT_STRATEGY,
+    HOUSE_POWER_SAMPLES,
 )
 
 
@@ -41,6 +44,7 @@ class EnergyData:
     pv_power: float
     pv_remaining: float
     house_power: float
+    estimated_house_power_remaining: float
     price: float | None
     max_power: float
     battery_capacity: float
@@ -66,6 +70,9 @@ class SensorReader:
     ) -> None:
         self.hass = hass
         self.config = config
+        self._house_power_samples: deque[float] = deque(
+            maxlen=HOUSE_POWER_SAMPLES
+        )
 
     def get_value(
         self,
@@ -92,6 +99,26 @@ class SensorReader:
                 "Ungültiger Wert: %s = %s", entity_id, state.state
             )
             return default
+
+    def _estimate_house_power(self, house_power: float) -> float:
+        """
+        Schaetzt den Hausverbrauch fuer den Rest des Tages in Watt.
+        Nutzt den Mittelwert der letzten Messwerte, damit kurze Lastspitzen
+        (z.B. Wasserkocher) die Prognose nicht kippen lassen. Ausfaelle des
+        Sensors werden nicht als 0 W mitgezaehlt.
+        """
+        entity_id = self.config.get(CONF_HOUSE_POWER)
+        state = self.hass.states.get(entity_id) if entity_id else None
+        try:
+            valid = state is not None and isfinite(float(state.state))
+        except (ValueError, TypeError):
+            valid = False
+
+        if valid:
+            self._house_power_samples.append(max(0.0, house_power))
+        if not self._house_power_samples:
+            return 0.0
+        return sum(self._house_power_samples) / len(self._house_power_samples)
 
     def _read_sunset(self) -> datetime | None:
         """Liest den nächsten Sonnenuntergang aus sun.sun."""
@@ -245,6 +272,9 @@ class SensorReader:
             pv_power=pv_power,
             pv_remaining=pv_remaining,
             house_power=house_power,
+            estimated_house_power_remaining=self._estimate_house_power(
+                house_power
+            ),
             price=price,
             max_power=max_power,
             battery_capacity=battery_capacity,
