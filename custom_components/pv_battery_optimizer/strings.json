@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "Schritt 1 von 3 – Sensoren & Strategie",
+        "title": "Schritt 1 von 4 – Sensoren & Strategie",
         "description": "Sprache, Ladestrategie und Sensor-Zuordnungen konfigurieren",
         "data": {
           "language": "Sprache",
@@ -27,7 +27,7 @@
         }
       },
       "battery": {
-        "title": "Schritt 2 von 3 – Batterie-Parameter",
+        "title": "Schritt 2 von 4 – Batterie-Parameter",
         "description": "Kapazität, SOC-Grenzen und Wirkungsgrade einstellen",
         "data": {
           "battery_capacity": "Batteriekapazität",
@@ -45,7 +45,7 @@
         }
       },
       "strategy": {
-        "title": "Schritt 3 von 3 – Strategie-Parameter",
+        "title": "Schritt 3 von 4 – Strategie-Parameter",
         "description": "Entladeschutz, Abend-Fenster und Tagesmodus konfigurieren",
         "data": {
           "min_discharge_power": "Mindest-Entladeleistung (Nacht)",
@@ -63,7 +63,7 @@
         }
       },
       "reconfigure": {
-        "title": "Neu konfigurieren – Schritt 1 von 3: Sensoren & Strategie",
+        "title": "Neu konfigurieren – Schritt 1 von 4: Sensoren & Strategie",
         "description": "Sprache, Ladestrategie und Sensor-Zuordnungen anpassen",
         "data": {
           "language": "Sprache",
@@ -88,7 +88,7 @@
         }
       },
       "reconfigure_battery": {
-        "title": "Neu konfigurieren – Schritt 2 von 3: Batterie-Parameter",
+        "title": "Neu konfigurieren – Schritt 2 von 4: Batterie-Parameter",
         "description": "Kapazität, SOC-Grenzen und Wirkungsgrade anpassen",
         "data": {
           "battery_capacity": "Batteriekapazität",
@@ -106,7 +106,7 @@
         }
       },
       "reconfigure_strategy": {
-        "title": "Neu konfigurieren – Schritt 3 von 3: Strategie-Parameter",
+        "title": "Neu konfigurieren – Schritt 3 von 4: Strategie-Parameter",
         "description": "Entladeschutz, Abend-Fenster und Tagesmodus anpassen",
         "data": {
           "min_discharge_power": "Mindest-Entladeleistung (Nacht)",
@@ -122,6 +122,38 @@
           "pv_day_factor": "PV-Leistung muss den Hausverbrauch um diesen Faktor überschreiten (Standard 1,5 = 150 % des Hausverbrauchs)",
           "discharge_buffer_power": "Puffer in Watt über dem Hausverbrauch bei PV-Unterschuss (Standard 500 W)"
         }
+      },
+      "plant": {
+        "title": "Schritt 4 von 4 – Anlage & Tarif",
+        "description": "Inbetriebnahme und Stromtarif deiner Anlage",
+        "data": {
+          "commissioning_date": "Inbetriebnahme der PV-Anlage",
+          "tariff_type": "Stromtarif",
+          "grid_price": "Bezugspreis (optional)",
+          "feed_in_tariff": "Einspeisevergütung (optional)"
+        },
+        "data_description": {
+          "commissioning_date": "Ab dem 25.02.2025 gilt das Solarspitzengesetz: keine Vergütung bei negativen Börsenpreisen. Dann lässt die EEG-Strategie vor negativen Preisen Platz im Akku.",
+          "tariff_type": "Fester Tarif oder dynamischer Börsentarif (z. B. Tibber)",
+          "grid_price": "Bezugspreis in ct/kWh – derzeit nur hinterlegt, für spätere Auswertungen",
+          "feed_in_tariff": "Einspeisevergütung in ct/kWh – derzeit nur hinterlegt, für spätere Auswertungen"
+        }
+      },
+      "reconfigure_plant": {
+        "title": "Neu konfigurieren – Schritt 4 von 4: Anlage & Tarif",
+        "description": "Inbetriebnahme und Stromtarif anpassen",
+        "data": {
+          "commissioning_date": "Inbetriebnahme der PV-Anlage",
+          "tariff_type": "Stromtarif",
+          "grid_price": "Bezugspreis (optional)",
+          "feed_in_tariff": "Einspeisevergütung (optional)"
+        },
+        "data_description": {
+          "commissioning_date": "Ab dem 25.02.2025 gilt das Solarspitzengesetz: keine Vergütung bei negativen Börsenpreisen. Dann lässt die EEG-Strategie vor negativen Preisen Platz im Akku.",
+          "tariff_type": "Fester Tarif oder dynamischer Börsentarif (z. B. Tibber)",
+          "grid_price": "Bezugspreis in ct/kWh – derzeit nur hinterlegt, für spätere Auswertungen",
+          "feed_in_tariff": "Einspeisevergütung in ct/kWh – derzeit nur hinterlegt, für spätere Auswertungen"
+        }
       }
     },
     "abort": {
@@ -131,7 +163,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "Einstellungen – Schritt 1 von 3: Sensoren & Strategie",
+        "title": "Einstellungen – Schritt 1 von 4: Sensoren & Strategie",
         "description": "Sprache, Ladestrategie und Sensor-Zuordnungen anpassen",
         "data": {
           "language": "Sprache",
@@ -146,7 +178,7 @@
         }
       },
       "battery": {
-        "title": "Einstellungen – Schritt 2 von 3: Batterie-Parameter",
+        "title": "Einstellungen – Schritt 2 von 4: Batterie-Parameter",
         "description": "Kapazität, SOC-Grenzen und Wirkungsgrade anpassen",
         "data": {
           "battery_capacity": "Batteriekapazität",
@@ -157,7 +189,7 @@
         }
       },
       "strategy": {
-        "title": "Einstellungen – Schritt 3 von 3: Strategie-Parameter",
+        "title": "Einstellungen – Schritt 3 von 4: Strategie-Parameter",
         "description": "Entladeschutz, Abend-Fenster und Tagesmodus anpassen",
         "data": {
           "min_discharge_power": "Mindest-Entladeleistung (Nacht)",
@@ -165,6 +197,78 @@
           "evening_target_hours": "Stunden vor Sonnenuntergang für Abend-Ziel",
           "pv_day_factor": "PV-Tagesmodus-Faktor",
           "discharge_buffer_power": "Entlade-Puffer bei PV-Unterschuss"
+        }
+      },
+      "plant": {
+        "title": "Einstellungen – Schritt 4 von 4: Anlage & Tarif",
+        "description": "Inbetriebnahme und Stromtarif anpassen",
+        "data": {
+          "commissioning_date": "Inbetriebnahme der PV-Anlage",
+          "tariff_type": "Stromtarif",
+          "grid_price": "Bezugspreis (optional)",
+          "feed_in_tariff": "Einspeisevergütung (optional)"
+        },
+        "data_description": {
+          "commissioning_date": "Ab dem 25.02.2025 gilt das Solarspitzengesetz: keine Vergütung bei negativen Börsenpreisen. Dann lässt die EEG-Strategie vor negativen Preisen Platz im Akku.",
+          "tariff_type": "Fester Tarif oder dynamischer Börsentarif (z. B. Tibber)",
+          "grid_price": "Bezugspreis in ct/kWh – derzeit nur hinterlegt, für spätere Auswertungen",
+          "feed_in_tariff": "Einspeisevergütung in ct/kWh – derzeit nur hinterlegt, für spätere Auswertungen"
+        }
+      }
+    }
+  },
+  "selector": {
+    "tariff_type": {
+      "options": {
+        "fixed": "Fester Tarif",
+        "dynamic": "Dynamischer Tarif"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "recommendation": {
+        "state": {
+          "charge": "Laden",
+          "wait": "Warten"
+        }
+      },
+      "charge_source": {
+        "state": {
+          "pv": "PV",
+          "grid": "Netz",
+          "none": "Keine"
+        }
+      },
+      "recommendation_reason": {
+        "state": {
+          "battery_target_reached": "Batterie-Ziel erreicht",
+          "minimum_soc_protection": "Mindest-SOC-Schutz",
+          "negative_price_max_charge": "Negativer Börsenpreis – maximales Laden",
+          "no_pv_discharge_protection": "Kein PV – Entladefähigkeit gesichert",
+          "evening_discharge_phase": "Abendphase – Akku entladen",
+          "morning_discharge_phase": "Morgenphase – Akku entladen",
+          "evening_target_charge": "Abend-Ziel aufladen",
+          "pv_below_house_power": "PV unter Hausverbrauch – Entladeschutz",
+          "day_slow_charge": "Tagesmodus – langsames Laden",
+          "sunset_unknown": "Sonnenuntergang unbekannt",
+          "strategy_not_implemented": "Strategie nicht implementiert",
+          "forecast_insufficient_standard_charge": "Prognose zu gering – Standard-Lademodus",
+          "grid_friendly_wait_for_peak": "Netzdienlich – Warten auf Mittags-Peak",
+          "grid_friendly_peak_shaving": "Netzdienlich – Lade-Peak zur Mittagszeit",
+          "grid_friendly_standard_mode": "Netzdienlich – Standardmodus",
+          "evening_final_charge_to_full": "Abendfenster – Laden auf Ziel-SOC",
+          "grid_friendly_wait_for_dynamic_peak": "Netzdienlich – Warten auf das Ladefenster am Mittag",
+          "grid_friendly_dynamic_peak_shaving": "Netzdienlich – Laden zur PV-Spitze",
+          "sensors_unavailable": "Sensoren nicht verfügbar – keine Änderung",
+          "solar_peak_hold_for_negative_prices": "Solarspitzen – Platz für negative Preise freihalten",
+          "solar_peak_charge_until_negative": "Solarspitzen – Laden bis zum geplanten SOC"
+        }
+      },
+      "can_reach_full": {
+        "state": {
+          "True": "Ja",
+          "False": "Nein"
         }
       }
     }

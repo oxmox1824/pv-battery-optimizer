@@ -1,4 +1,233 @@
 {
+  "config": {
+    "step": {
+      "user": {
+        "title": "Step 1 of 4 – Sensors & Strategy",
+        "description": "Language, charging strategy and sensor assignments",
+        "data": {
+          "language": "Language",
+          "strategy": "Charging strategy",
+          "battery_soc": "Battery state of charge (SOC)",
+          "house_power": "House consumption",
+          "nordpool": "Spot market price (Nordpool)",
+          "power_limit": "Maximum charge/discharge power",
+          "pv_power": "Current total PV power",
+          "pv_remaining": "Remaining PV energy today (multiple sensors allowed)",
+          "write_to_sensor": "Set charge power automatically"
+        },
+        "data_description": {
+          "strategy": "Determines the goal used to calculate the charge power",
+          "battery_soc": "Sensor for the current battery state of charge in percent",
+          "house_power": "Sensor for the current house consumption in watts",
+          "nordpool": "Sensor for the current spot market price",
+          "power_limit": "Entity used to set the maximum charge and discharge power (e.g. number.battery_max_charge_power)",
+          "pv_power": "Sensor for the current total PV power in watts",
+          "pv_remaining": "Sensors for the remaining PV energy today in kWh – multiple sensors are added up",
+          "write_to_sensor": "Automatically writes the recommended charge power to the inverter – default: off"
+        }
+      },
+      "battery": {
+        "title": "Step 2 of 4 – Battery Parameters",
+        "description": "Capacity, SOC limits and efficiencies",
+        "data": {
+          "battery_capacity": "Battery capacity",
+          "min_soc": "Minimum state of charge (reserve)",
+          "target_soc": "Target state of charge",
+          "charge_efficiency": "Charge efficiency",
+          "discharge_efficiency": "Discharge efficiency"
+        },
+        "data_description": {
+          "battery_capacity": "Usable battery capacity in kWh",
+          "min_soc": "Lower charge limit in percent – never undercut",
+          "target_soc": "Desired target state of charge in the evening",
+          "charge_efficiency": "Efficiency when charging (typically 92–98 %)",
+          "discharge_efficiency": "Efficiency when discharging (typically 92–98 %)"
+        }
+      },
+      "strategy": {
+        "title": "Step 3 of 4 – Strategy Parameters",
+        "description": "Discharge protection, evening window and day mode",
+        "data": {
+          "min_discharge_power": "Minimum discharge power (night)",
+          "evening_target_soc": "Evening target SOC",
+          "evening_target_hours": "Hours before sunset for evening target",
+          "pv_day_factor": "PV day mode factor",
+          "discharge_buffer_power": "Discharge buffer during PV deficit"
+        },
+        "data_description": {
+          "min_discharge_power": "Minimum power in watts set at night and with little PV so the battery can supply the house (recommended: 3000 W)",
+          "evening_target_soc": "State of charge the battery should reach by the start of the evening window (recommended: 85 %)",
+          "evening_target_hours": "How many hours before sunset the evening target should be reached (recommended: 2 h)",
+          "pv_day_factor": "PV power must exceed house consumption by this factor before day mode starts (default 1.5)",
+          "discharge_buffer_power": "Buffer in watts above house consumption during PV deficit (default 500 W)"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure – Step 1 of 4: Sensors & Strategy",
+        "description": "Language, charging strategy and sensor assignments",
+        "data": {
+          "language": "Language",
+          "strategy": "Charging strategy",
+          "battery_soc": "Battery state of charge (SOC)",
+          "house_power": "House consumption",
+          "nordpool": "Spot market price (Nordpool)",
+          "power_limit": "Maximum charge/discharge power",
+          "pv_power": "Current total PV power",
+          "pv_remaining": "Remaining PV energy today (multiple sensors allowed)",
+          "write_to_sensor": "Set charge power automatically"
+        },
+        "data_description": {
+          "strategy": "Determines the goal used to calculate the charge power",
+          "battery_soc": "Sensor for the current battery state of charge in percent",
+          "house_power": "Sensor for the current house consumption in watts",
+          "nordpool": "Sensor for the current spot market price",
+          "power_limit": "Entity used to set the maximum charge and discharge power (e.g. number.battery_max_charge_power)",
+          "pv_power": "Sensor for the current total PV power in watts",
+          "pv_remaining": "Sensors for the remaining PV energy today in kWh – multiple sensors are added up",
+          "write_to_sensor": "Automatically writes the recommended charge power to the inverter – default: off"
+        }
+      },
+      "reconfigure_battery": {
+        "title": "Reconfigure – Step 2 of 4: Battery Parameters",
+        "description": "Capacity, SOC limits and efficiencies",
+        "data": {
+          "battery_capacity": "Battery capacity",
+          "min_soc": "Minimum state of charge (reserve)",
+          "target_soc": "Target state of charge",
+          "charge_efficiency": "Charge efficiency",
+          "discharge_efficiency": "Discharge efficiency"
+        },
+        "data_description": {
+          "battery_capacity": "Usable battery capacity in kWh",
+          "min_soc": "Lower charge limit in percent – never undercut",
+          "target_soc": "Desired target state of charge in the evening",
+          "charge_efficiency": "Efficiency when charging (typically 92–98 %)",
+          "discharge_efficiency": "Efficiency when discharging (typically 92–98 %)"
+        }
+      },
+      "reconfigure_strategy": {
+        "title": "Reconfigure – Step 3 of 4: Strategy Parameters",
+        "description": "Discharge protection, evening window and day mode",
+        "data": {
+          "min_discharge_power": "Minimum discharge power (night)",
+          "evening_target_soc": "Evening target SOC",
+          "evening_target_hours": "Hours before sunset for evening target",
+          "pv_day_factor": "PV day mode factor",
+          "discharge_buffer_power": "Discharge buffer during PV deficit"
+        },
+        "data_description": {
+          "min_discharge_power": "Minimum power in watts set at night and with little PV so the battery can supply the house (recommended: 3000 W)",
+          "evening_target_soc": "State of charge the battery should reach by the start of the evening window (recommended: 85 %)",
+          "evening_target_hours": "How many hours before sunset the evening target should be reached (recommended: 2 h)",
+          "pv_day_factor": "PV power must exceed house consumption by this factor before day mode starts (default 1.5)",
+          "discharge_buffer_power": "Buffer in watts above house consumption during PV deficit (default 500 W)"
+        }
+      },
+      "plant": {
+        "title": "Step 4 of 4 – System & Tariff",
+        "description": "Commissioning date and tariff of your system",
+        "data": {
+          "commissioning_date": "PV system commissioning date",
+          "tariff_type": "Electricity tariff",
+          "grid_price": "Grid price (optional)",
+          "feed_in_tariff": "Feed-in tariff (optional)"
+        },
+        "data_description": {
+          "commissioning_date": "Systems commissioned on or after 2025-02-25 receive no feed-in tariff during negative market prices (German Solarspitzengesetz). The EEG strategy then keeps room in the battery for those hours.",
+          "tariff_type": "Fixed tariff or dynamic market-based tariff (e.g. Tibber)",
+          "grid_price": "Grid price in ct/kWh – stored for future evaluations",
+          "feed_in_tariff": "Feed-in tariff in ct/kWh – stored for future evaluations"
+        }
+      },
+      "reconfigure_plant": {
+        "title": "Reconfigure – Step 4 of 4: System & Tariff",
+        "description": "Commissioning date and tariff of your system",
+        "data": {
+          "commissioning_date": "PV system commissioning date",
+          "tariff_type": "Electricity tariff",
+          "grid_price": "Grid price (optional)",
+          "feed_in_tariff": "Feed-in tariff (optional)"
+        },
+        "data_description": {
+          "commissioning_date": "Systems commissioned on or after 2025-02-25 receive no feed-in tariff during negative market prices (German Solarspitzengesetz). The EEG strategy then keeps room in the battery for those hours.",
+          "tariff_type": "Fixed tariff or dynamic market-based tariff (e.g. Tibber)",
+          "grid_price": "Grid price in ct/kWh – stored for future evaluations",
+          "feed_in_tariff": "Feed-in tariff in ct/kWh – stored for future evaluations"
+        }
+      }
+    },
+    "abort": {
+      "reconfigure_successful": "Configuration updated successfully"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings – Step 1 of 4: Sensors & Strategy",
+        "description": "Language, charging strategy and sensor assignments",
+        "data": {
+          "language": "Language",
+          "strategy": "Charging strategy",
+          "battery_soc": "Battery state of charge (SOC)",
+          "house_power": "House consumption",
+          "nordpool": "Spot market price (Nordpool)",
+          "power_limit": "Maximum charge/discharge power",
+          "pv_power": "Current total PV power",
+          "pv_remaining": "Remaining PV energy today (multiple sensors allowed)",
+          "write_to_sensor": "Set charge power automatically"
+        },
+        "data_description": {}
+      },
+      "battery": {
+        "title": "Settings – Step 2 of 4: Battery Parameters",
+        "description": "Capacity, SOC limits and efficiencies",
+        "data": {
+          "battery_capacity": "Battery capacity",
+          "min_soc": "Minimum state of charge (reserve)",
+          "target_soc": "Target state of charge",
+          "charge_efficiency": "Charge efficiency",
+          "discharge_efficiency": "Discharge efficiency"
+        },
+        "data_description": {}
+      },
+      "strategy": {
+        "title": "Settings – Step 3 of 4: Strategy Parameters",
+        "description": "Discharge protection, evening window and day mode",
+        "data": {
+          "min_discharge_power": "Minimum discharge power (night)",
+          "evening_target_soc": "Evening target SOC",
+          "evening_target_hours": "Hours before sunset for evening target",
+          "pv_day_factor": "PV day mode factor",
+          "discharge_buffer_power": "Discharge buffer during PV deficit"
+        },
+        "data_description": {}
+      },
+      "plant": {
+        "title": "Settings – Step 4 of 4: System & Tariff",
+        "description": "Commissioning date and tariff of your system",
+        "data": {
+          "commissioning_date": "PV system commissioning date",
+          "tariff_type": "Electricity tariff",
+          "grid_price": "Grid price (optional)",
+          "feed_in_tariff": "Feed-in tariff (optional)"
+        },
+        "data_description": {
+          "commissioning_date": "Systems commissioned on or after 2025-02-25 receive no feed-in tariff during negative market prices (German Solarspitzengesetz). The EEG strategy then keeps room in the battery for those hours.",
+          "tariff_type": "Fixed tariff or dynamic market-based tariff (e.g. Tibber)",
+          "grid_price": "Grid price in ct/kWh – stored for future evaluations",
+          "feed_in_tariff": "Feed-in tariff in ct/kWh – stored for future evaluations"
+        }
+      }
+    }
+  },
+  "selector": {
+    "tariff_type": {
+      "options": {
+        "fixed": "Fixed tariff",
+        "dynamic": "Dynamic tariff"
+      }
+    }
+  },
   "entity": {
     "sensor": {
       "recommendation": {
@@ -30,7 +259,13 @@
           "forecast_insufficient_standard_charge": "Forecast Insufficient – Standard Charging Mode",
           "grid_friendly_wait_for_peak": "Grid-friendly – Waiting for Noon Peak",
           "grid_friendly_peak_shaving": "Grid-friendly – Charging at Noon Peak",
-          "grid_friendly_standard_mode": "Grid-friendly – Standard Mode"
+          "grid_friendly_standard_mode": "Grid-friendly – Standard Mode",
+          "evening_final_charge_to_full": "Evening Window – Charging to Target SOC",
+          "grid_friendly_wait_for_dynamic_peak": "Grid-friendly – Waiting for the Midday Charging Window",
+          "grid_friendly_dynamic_peak_shaving": "Grid-friendly – Charging at PV Peak",
+          "sensors_unavailable": "Sensors Unavailable – No Change",
+          "solar_peak_hold_for_negative_prices": "Solar Peak – Keeping Room for Negative Prices",
+          "solar_peak_charge_until_negative": "Solar Peak – Charging to Planned SOC"
         }
       },
       "can_reach_full": {
